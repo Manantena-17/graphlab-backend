@@ -65,7 +65,7 @@
 			<optional>true</optional>
 		</dependency>
 
-		<!-- Tests -->
+		<!-- Tests : JUnit 5 est inclus. Ne pas ajouter TestNG. -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
