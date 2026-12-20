@@ -12,6 +12,7 @@ import java.util.List;
  * @param directed       le graphe est-il orienté ?
  * @param connected      vrai si le graphe a une seule composante connexe (un graphe vide n'est pas connexe)
  * @param componentCount nombre de composantes connexes
+ * @param hasCycle       vrai si le graphe contient au moins un cycle
  * @param degrees        degré de chaque sommet
  */
 public record GraphAnalysisDto(
@@ -20,6 +21,7 @@ public record GraphAnalysisDto(
         boolean directed,
         boolean connected,
         int componentCount,
+        boolean hasCycle,
         List<NodeDegreeDto> degrees
 ) {
     /**
