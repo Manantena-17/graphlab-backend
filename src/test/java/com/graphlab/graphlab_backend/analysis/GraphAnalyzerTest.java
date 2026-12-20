@@ -44,6 +44,7 @@ class GraphAnalyzerTest {
         assertEquals(3, r.size());
         assertTrue(r.connected());
         assertEquals(1, r.componentCount());
+        assertTrue(r.hasCycle());
         assertTrue(r.degrees().stream().allMatch(d -> d.degree() == 2));
     }
 
@@ -104,5 +105,14 @@ class GraphAnalyzerTest {
     void refuseUnGrapheIncoherent() {
         GraphDto invalid = graph(false, List.of(node(1, "A")), List.of(edge(1, 42)));
         assertThrows(InvalidGraphException.class, () -> GraphAnalyzer.analyze(invalid));
+    }
+
+    @Test
+    void chaineSansCycle() {
+        GraphAnalysisDto r = GraphAnalyzer.analyze(graph(false,
+                List.of(node(1, "A"), node(2, "B"), node(3, "C")),
+                List.of(edge(1, 2), edge(2, 3))));
+
+        assertFalse(r.hasCycle());
     }
 }

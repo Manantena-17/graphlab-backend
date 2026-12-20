@@ -28,6 +28,12 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.BAD_REQUEST, ex.getMessage(), List.of());
     }
 
+    /** Sommet demandé introuvable dans le graphe. */
+    @ExceptionHandler(NodeNotFoundException.class)
+    public ResponseEntity<ApiError> handleNodeNotFound(NodeNotFoundException ex) {
+        return build(HttpStatus.NOT_FOUND, ex.getMessage(), List.of());
+    }
+
     /** Contraintes Bean Validation (@NotBlank, @Size...) non respectées. */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiError> handleValidation(MethodArgumentNotValidException ex) {

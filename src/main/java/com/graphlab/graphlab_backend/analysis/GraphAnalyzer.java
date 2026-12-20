@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Analyse d'un graphe : ordre, taille, degrés, connexité.
+ * Analyse d'un graphe : ordre, taille, degrés, connexité, cycle.
  * Classe utilitaire sans Spring ni base de données : testable en JUnit pur.
  */
 public final class GraphAnalyzer {
@@ -68,8 +68,10 @@ public final class GraphAnalyzer {
 
         int components = countComponents(nodes, neighbours);
 
+        boolean hasCycle = GraphExplorer.detectCycle(nodes, edges, directed);
+
         return new GraphAnalysisDto(
-                nodes.size(), edges.size(), directed, components == 1, components, degrees);
+                nodes.size(), edges.size(), directed, components == 1, components, hasCycle, degrees);
     }
 
     /** Compte les composantes connexes par parcours en largeur répété. */
