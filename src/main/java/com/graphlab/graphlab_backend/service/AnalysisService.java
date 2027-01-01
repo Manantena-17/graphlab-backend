@@ -2,9 +2,11 @@ package com.graphlab.graphlab_backend.service;
 
 import com.graphlab.graphlab_backend.analysis.GraphAnalyzer;
 import com.graphlab.graphlab_backend.analysis.GraphExplorer;
+import com.graphlab.graphlab_backend.analysis.pseudocode.GraphDescriber;
 import com.graphlab.graphlab_backend.dto.ComponentsDto;
 import com.graphlab.graphlab_backend.dto.GraphAnalysisDto;
 import com.graphlab.graphlab_backend.dto.GraphDto;
+import com.graphlab.graphlab_backend.dto.GraphPseudoCodeDto;
 import com.graphlab.graphlab_backend.dto.NodeRefDto;
 import com.graphlab.graphlab_backend.dto.PathDto;
 import org.springframework.stereotype.Service;
@@ -41,5 +43,15 @@ public class AnalysisService {
 
     public ComponentsDto components(Long graphId) {
         return GraphExplorer.components(graphService.findById(graphId));
+    }
+
+    /** Pseudo-code d'un graphe sauvegardé. */
+    public GraphPseudoCodeDto describeSaved(Long graphId) {
+        return GraphDescriber.describe(graphService.findById(graphId));
+    }
+
+    /** Pseudo-code d'un graphe reçu tel quel (brouillon du front, non sauvegardé). */
+    public GraphPseudoCodeDto describeDraft(GraphDto graph) {
+        return GraphDescriber.describe(graph);
     }
 }

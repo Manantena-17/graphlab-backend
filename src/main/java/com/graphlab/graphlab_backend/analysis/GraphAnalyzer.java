@@ -33,7 +33,7 @@ public final class GraphAnalyzer {
         List<NodeDto> nodes = graph.nodes() == null ? List.of() : graph.nodes();
         List<EdgeDto> edges = graph.edges() == null ? List.of() : graph.edges();
         boolean directed = graph.directed();
-
+    
         Map<Long, Integer> degree = new LinkedHashMap<>();
         Map<Long, Integer> inDegree = new HashMap<>();
         Map<Long, Integer> outDegree = new HashMap<>();
